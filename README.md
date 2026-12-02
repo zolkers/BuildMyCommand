@@ -68,7 +68,7 @@ repositories {
     mavenCentral()
 }
 
-val buildMyCommandVersion = "0.3.7"
+val buildMyCommandVersion = "0.3.8"
 
 dependencies {
     implementation("io.github.zolkers:buildmycommand-api:$buildMyCommandVersion")
@@ -87,7 +87,7 @@ repositories {
     mavenCentral()
 }
 
-def buildMyCommandVersion = "0.3.7"
+def buildMyCommandVersion = "0.3.8"
 
 dependencies {
     implementation "io.github.zolkers:buildmycommand-api:$buildMyCommandVersion"
@@ -103,7 +103,7 @@ dependencies {
 
 ```xml
 <properties>
-    <buildmycommand.version>0.3.7</buildmycommand.version>
+    <buildmycommand.version>0.3.8</buildmycommand.version>
 </properties>
 
 <dependencies>

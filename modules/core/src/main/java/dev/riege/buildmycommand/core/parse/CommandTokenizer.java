@@ -45,7 +45,7 @@ public final class CommandTokenizer {
                 continue;
             }
 
-            if ((character == '"' || character == '\'') && quote == 0) {
+            if (quote == 0 && (character == '"' || (character == '\'' && !tokenStarted))) {
                 quote = character;
                 tokenStarted = true;
                 continue;

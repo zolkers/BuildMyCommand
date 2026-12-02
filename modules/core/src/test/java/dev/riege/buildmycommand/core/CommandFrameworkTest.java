@@ -409,6 +409,20 @@ class CommandFrameworkTest {
     }
 
     @Test
+    void preservesApostrophesInUnquotedArguments() {
+        CommandFramework framework = CommandFramework.create();
+        framework.registry().route("mute|silence <target:String> <duration:String> <reason:String...>")
+            .executes(ctx -> Results.success(ctx.arg("target", String.class) + ": " + ctx.arg("reason", String.class)));
+        CommandSource source = new CommandSource() {
+        };
+
+        CommandResult result = framework.dispatch(source, "mute O'Neil 10m t'abuses d'un autre joueur");
+
+        assertEquals(CommandResult.Status.SUCCESS, result.status());
+        assertEquals(Optional.of("O'Neil: t'abuses d'un autre joueur"), result.reply());
+    }
+
+    @Test
     void parsesEscapedQuotesAndBackslashes() {
         CommandFramework framework = CommandFramework.create();
 
