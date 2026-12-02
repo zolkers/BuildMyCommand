@@ -42,6 +42,8 @@ CommandResult punish(@RouteCtx CommandContext ctx) {
 }
 ```
 
+In command input, an apostrophe within an unquoted argument is preserved, as in `O'Neil` or `don't`. Single quotes can group words when they start an argument, as in `'two words'`. Use double quotes to group a value that contains an apostrophe, as in `"don't spam"`.
+
 ## Native Types
 
 BuildMyCommand ships these route DSL type names out of the box:
